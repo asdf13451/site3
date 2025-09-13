@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Помощь ребенку</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(to bottom, #f7f7f7, #e3f2fd);
+            color: #333;
+        }
+        header {
+            background-color: #d32f2f;
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            font-size: 32px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+        main {
+            max-width: 950px;
+            margin: 40px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        }
+        p {
+            font-size: 18px;
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+        p span {
+            font-weight: bold;
+            color: #d32f2f; /* выделение ключевых фраз */
+        }
+        img {
+            display: block;
+            max-width: 100%;
+            margin: 25px auto;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+        }
+        form {
+            margin-top: 30px;
+        }
+        input, textarea, button {
+            width: 100%;
+            padding: 16px;
+            margin-top: 15px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 18px;
+            box-sizing: border-box;
+        }
+        button {
+            background-color: #28a745;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 20px;
+            transition: 0.3s;
+        }
+        button:hover {
+            background-color: #218838;
+        }
+        #counter {
+            margin-top: 20px;
+            font-size: 20px;
+            color: #1976d2;
+            font-weight: bold;
+            text-align: center;
+        }
+        footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 14px;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+
+<header>Помощь ребенку — спасем жизнь вместе</header>
+
+<main>
+    <p>
+        <span>Добрый день!</span><br><br>
+        Помогите нам сохранить жизнь и будущее нашей маленькой девочки. <span>Ситуация крайне тревожная и срочная.</span> 
+        Ребенок оказался в опасности, так как его биологическая мать находилась в длительной медикаментозной коме. С первых дней жизни малыш находился под нашей заботой, мы обеспечивали полное питание, медицинский уход и любовь, которых так нуждался ребенок.<br><br>
+        С пяти месяцев ребенок живет в нашей семье. За это время он научился доверять нам, смеяться, радоваться и развиваться в безопасной среде. Мы создавали для него атмосферу тепла и стабильности, что крайне важно для психики маленького человека.<br><br>
+        К сожалению, судебные приставы и органы опеки требуют передать ребенка другому лицу. <span>По закону учитываются только формальные критерии, но кто думает о психологическом состоянии малыша?</span> Ребенок привязан к нам, и разлучение с людьми, которые заботились о нем с рождения, может стать травмой на всю жизнь.<br><br>
+        Мы переживаем за эмоциональное и психическое здоровье ребенка. Любое решение без учёта стабильной привязанности может нанести непоправимый ущерб. Это не формальность и не игра — это судьба маленького человека, который заслуживает любви, заботы и безопасности.<br><br>
+        Мы обращаемся ко всем неравнодушным людям: <span>подпишите петицию, распространите информацию, помогите сохранить стабильность и безопасность для ребенка.</span> Каждый голос имеет значение и может спасти будущее девочки.<br><br>
+        Пожалуйста, не оставайтесь равнодушными. Любая поддержка, даже небольшая, важна для сохранения жизни и счастья ребенка.
+    </p>
+
+    <img src="1000007279.jpg" alt="Картинка">
+<form id="petitionForm" action="https://formspree.io/f/ВАШ_КОД" method="POST">
+        <input type="text" name="name" placeholder="Ваше имя" required>
+        <input type="email" name="email" placeholder="Email" required>
+        <textarea name="message" placeholder="Комментарий (необязательно)"></textarea>
+        <button type="submit">Подписать</button>
+    </form>
+
+    <div id="counter">Подписали: 0 человек</div>
+</main>
+
+<footer>
+    Все права защищены. Ваша поддержка важна для защиты ребенка.
+</footer>
+
+<script>
+    // CountAPI для динамического счётчика
+    const namespace = 'petitionsite';
+    const key = 'child_protection';
+
+    function updateCounter() {
+        fetch(https://api.countapi.xyz/get/${namespace}/${key})
+            .then(res => res.json())
+            .then(data => {
+                document.getElementById('counter').innerText = Подписали: ${data.value} человек;
+            });
+    }
+
+    updateCounter();
+
+    document.getElementById('petitionForm').addEventListener('submit', function() {
+        // Увеличиваем счётчик при отправке формы
+        fetch(https://api.countapi.xyz/hit/${namespace}/${key})
+            .then(res => res.json())
+            .then(data => {
+                document.getElementById('counter').innerText = Подписали: ${data.value} человек;
+            });
+    });
+</script>
+
+</body>
+</html>
